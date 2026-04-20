@@ -1,0 +1,46 @@
+#Node Structure
+class Node:
+    def __init__(self, x):
+        self.data = x
+        self.left = None
+        self.right = None
+
+def inOrder(node, res):
+    if node is None:
+        return
+
+    # Traverse the left subtree first
+    inOrder(node.left, res)
+
+    # Visit the current node
+    res.append(node.data)
+
+    # Traverse the right subtree last
+    inOrder(node.right, res)
+
+if __name__ == "__main__":
+    # Create binary tree
+    #       1
+    #      /  \
+    #    2     3
+    #   / \     \
+    #  4   5     6
+    root = Node(input("Enter root: "))
+    root.left = Node(input("Enter number: "))
+    root.right = Node(input("Enter number: "))
+    root.left.left = Node(input("Enter number: "))
+    root.left.right = Node(input("Enter number: "))
+    root.right.right = Node(input("Enter number: "))
+
+    res = []
+    inOrder(root, res)
+    
+    print("\nIterations: ")
+    for node in res:
+        for i in node:
+            print(i)
+            print(node, end=" ")
+
+    print("\n\nInorder Traversal: ", end="")
+    for node in res:
+        print(node, end=" ")
